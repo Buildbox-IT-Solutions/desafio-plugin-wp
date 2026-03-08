@@ -1,40 +1,25 @@
-# Desafio Técnico
+Este PR implementa um plugin WordPress que adiciona um sistema de votação (Like/Dislike) em posts.
 
-## Desenvolvimento de Plugin de Likes para WordPress
+Funcionalidades:
 
-### Objetivo
+- Interface automática de votação em posts
+- Interação via AJAX sem recarregar a página
+- Persistência dos votos utilizando post_meta
+- Controle de voto por visitante usando localStorage
+- Bloco Gutenberg que exibe ranking de posts por número de likes
 
-Desenvolver um plugin para WordPress, que implemente um sistema de votação (Like/Dislike) em posts, com persistência de dados e listagem de ranking.
+Estrutura do plugin:
 
-### Requisitos
+bx-like/
+├ bx-like.php
+├ block.js
+└ assets/
+  ├ js/vote.js
+  └ css/style.css
 
-#### Sistema de Votação
+Instruções de instalação:
 
-Implementar um mecanismo de Like e Dislike para posts:
-
-- A interface de votação deve ser exibida automaticamente nos posts.
-- A interação não pode provocar recarregamento de página.
-- A pontuação deve refletir o estado atual do voto.
-- A modelagem da pontuação e o fluxo de atualização ficam a critério do candidato, desde que consistentes.
-
-#### Regra de Voto por Visitante
-
-Cada visitante deve poder manter apenas um estado de voto por post.
-
-O mecanismo de controle de voto é de responsabilidade do candidato (ex.: armazenamento local, estratégia de identificação, etc.).
-
-A solução deve garantir coerência entre o estado do visitante e a pontuação persistida.
-
-#### Persistência
-
-A pontuação deve ser armazenada associada ao post.
-
-A estratégia de armazenamento deve ser nativa do WordPress e adequada ao contexto.
-
-#### Bloco (Gutenberg)
-
-Implementar um bloco nativo para o editor de blocos:
-
-- O bloco deve permitir inserir, em qualquer post, uma listagem de posts ordenados por pontuação.
-- A ordenação deve refletir os dados persistidos pelo sistema de votação.
-- A definição da estrutura visual e possíveis configurações do bloco fica a critério do candidato.
+1. Copiar pasta do plugin para /wp-content/plugins
+2. Ativar o plugin no painel WordPress
+3. Os botões de votação aparecem automaticamente nos posts
+4. O bloco "Posts Ranking" pode ser usado no editor Gutenberg
